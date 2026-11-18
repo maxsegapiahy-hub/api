@@ -16,12 +16,16 @@ export const CENTRAL_MAX_PROFILE = {
   id: "central-max-apiahy",
   name: "Central Max Apiahy",
   city: "Apiaí · SP",
-  phone: "153",
-  service: "Proteção, saúde e pronta resposta",
-  availability: "24 horas, todos os dias",
-  responseTarget: "Pronta resposta estimada em até 3 minutos",
-  channels: ["SOS com localização GPS", "Telefone 153", "Acompanhamento do protocolo no app"],
-  status: "online" as const,
+  phone: "(15) 98149-3143",
+  service: "Proteção, saúde e SOS em modo de teste",
+  availability: "Em implantação · telefone provisório (15) 98149-3143",
+  responseTarget: "SOS em modo de teste · sem prazo de resposta anunciado",
+  channels: [
+    "SOS em modo de teste com localização GPS",
+    "Telefone provisório (15) 98149-3143",
+    "Acompanhamento do protocolo de teste no app",
+  ],
+  status: "offline" as const,
 };
 
 export type EmergencyType = "security" | "medical" | "fire" | "accident" | "other";
@@ -74,10 +78,10 @@ export function getMaxAiReply(message: string): string {
     return "Posso mostrar o Clube Apiaí com os parceiros e descontos ativos. Também é possível validar o benefício com o QR Code da sua carteira.";
   }
   if (normalized.includes("médico") || normalized.includes("saúde") || normalized.includes("consulta")) {
-    return "O benefício Telemedicina 24h está disponível. Posso encaminhar você para um médico Max agora, sem fila.";
+    return "O módulo Max Saúde está em implantação no aplicativo. Para orientações, ligue para o telefone provisório (15) 98149-3143.";
   }
   if (normalized.includes("sos") || normalized.includes("emergência")) {
-    return "Em uma emergência, mantenha o botão SOS pressionado por 2 segundos. A Central Max recebe sua localização e aciona a pronta resposta.";
+    return "O botão SOS opera atualmente em modo de teste: mantenha pressionado por 2 segundos para simular o envio da localização. Para contato direto, utilize o telefone provisório (15) 98149-3143.";
   }
-  return "Entendi. Para uma orientação personalizada, posso encaminhar você para a Central Max 24h. Também posso mostrar seus benefícios ativos ou a rede de parceiros em Apiaí.";
+  return "Entendi. A Central Max está em implantação (modo de teste) pelo telefone provisório (15) 98149-3143. Também posso mostrar seus benefícios ou a rede de parceiros em Apiaí.";
 }
